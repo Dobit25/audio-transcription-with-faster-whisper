@@ -6,9 +6,12 @@ import torch
 import google.generativeai as genai
 from google.generativeai.types import GenerationConfig
 from faster_whisper import WhisperModel
+from dotenv import load_dotenv
 
 # Import cấu hình từ config.py
 import config
+
+load_dotenv()
 
 def initialize_gemini():
     """
@@ -46,7 +49,12 @@ def load_whisper_model(model_size):
     
     print(f"model: '{model_size}' (device: {device}, compute: {compute_type})...")
     try:
-        model = WhisperModel(model_size, device=device, compute_type=compute_type)
+        model = WhisperModel(
+            model_size, 
+            device=device, 
+            compute_type=compute_type,
+            download_root="./whisper_model_cache", # chỉ định rõ nơi lưu model (download_root). Điều này giúp bạn tránh bị lỗi cache ẩn sâu trong hệ thống Windows và đảm bảo model được tải lại mới hoàn toàn.
+        )
         print("Whisper model loaded.")
         return model
     except Exception as e:
