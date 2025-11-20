@@ -232,3 +232,4 @@ $RECYCLE.BIN/
 # End of https://www.toptal.com/developers/gitignore/api/python,jupyternotebooks,visualstudiocode,windows
 
 whisper_model_cache/
+dataset/
